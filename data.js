@@ -25,7 +25,7 @@ const HTX = {
 };
 
 // Các kịch bản mùa khô để chạy thử (mục 6.3).
-// Chỉ kịch bản đầu khớp báo cáo (Bảng 5.2, 5.3). Các kịch bản còn lại là SỐ LIỆU GIẢ ĐỊNH,
+// Chỉ kịch bản đầu khớp tài liệu kiểm chứng (Bảng KC.8). Các kịch bản còn lại là SỐ LIỆU GIẢ ĐỊNH,
 // dựng theo mô tả định tính (mặn vào sâu hơn, đến sớm hơn...), CHƯA PHẢI số đo lịch sử thật.
 // Khi có chuỗi số đo năm 2016 và 2020 thì thay vào đúng cấu trúc này.
 (function () {
@@ -34,7 +34,7 @@ const HTX = {
   const KB = (id, ten, ghiChu, doMan) => ({ id, ten, ghiChu, mua: ten, ngay: DU_LIEU.ngay, tram: ghep(doMan) });
 
   window.KICH_BAN = [
-    { id: 'minh-hoa', ten: 'Mùa khô minh họa (báo cáo mục 5)', ghiChu: 'Số liệu minh họa, khớp Bảng 5.2–5.3 của báo cáo', ...DU_LIEU },
+    { id: 'minh-hoa', ten: 'Mùa khô minh họa (báo cáo mục 5)', ghiChu: 'Số liệu minh họa, mức chi khớp Bảng KC.8', ...DU_LIEU },
     KB('han-man-2016', 'Giả định kiểu hạn mặn 2015–2016',
       'Số liệu giả định theo kiểu mùa khô 2016 (mặn vào sâu), chưa phải số đo thật', {
         'binh-dai':   [2.5, 4.2, 5.8, 7.5, 8.6, 9.0, 8.1, 6.0, 3.5],
@@ -60,7 +60,7 @@ const HTX = {
         'cho-lach':   [0.1, 0.2, 0.3, 0.4, 0.5, 0.5, 0.4, 0.3, 0.2],
       }),
     KB('nam-thuan-loi', 'Giả định năm thủy văn thuận lợi',
-      'Số liệu giả định: mặn không vượt 4,0‰ ở trạm nào, hợp đồng không chi', {
+      'Số liệu giả định: mặn không vượt 3,5‰ ở trạm nào, hợp đồng không chi', {
         'binh-dai':   [1.2, 1.8, 2.4, 3.0, 3.4, 3.5, 2.9, 2.0, 1.3],
         'ba-tri':     [0.9, 1.4, 1.9, 2.4, 2.7, 2.8, 2.3, 1.6, 1.0],
         'thanh-phu':  [0.6, 1.0, 1.4, 1.8, 2.1, 2.2, 1.8, 1.2, 0.7],

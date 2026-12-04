@@ -559,8 +559,8 @@
     <div class="river rise" style="--d:240ms">
       <div class="river-heading"><div><span class="river-overline">Theo dõi dòng sông</span><h2>Diễn biến xâm nhập mặn</h2></div><span class="river-context">5 vùng trạm <i></i> 0–80 km từ cửa sông</span></div>
       <svg id="river" viewBox="0 0 1200 300" role="group" aria-label="Sơ đồ dòng sông từ cửa biển vào nội đồng, năm trạm đo"></svg>
-      <svg id="season" viewBox="0 0 1200 92" role="img" aria-label="Ranh mặn 4‰ vào sâu bao nhiêu km qua từng đợt của mùa khô"></svg>
-      <p class="river-cap"><i class="sw s4"></i>Chỉ số S từ 4,0‰ <i class="sw s55"></i>Từ 5,5‰ <span>· Sơ đồ theo khoảng cách tới cửa sông, không theo bản đồ thật. Bấm vào một trạm để xem hợp đồng của trạm đó.</span></p>
+      <svg id="season" viewBox="0 0 1200 92" role="img" aria-label="Ranh mặn 3,5‰ vào sâu bao nhiêu km qua từng đợt của mùa khô"></svg>
+      <p class="river-cap"><i class="sw s4"></i>Chỉ số S trên 3,5‰ <i class="sw s55"></i>Từ 6,0‰ <span>· Sơ đồ theo khoảng cách tới cửa sông, không theo bản đồ thật. Bấm vào một trạm để xem hợp đồng của trạm đó.</span></p>
     </div>
 
     <div class="controls rise" style="--d:320ms">
@@ -591,15 +591,12 @@
           </div>
           <div class="field">
             <label>Cách tính chi trả</label>
-            <div class="mode" role="radiogroup">
-              <label><input type="radio" name="cach-tinh" value="bac" checked><span><b>Bậc thang</b>0% / 50% / 100% · mục 4.2.2</span></label>
-              <label><input type="radio" name="cach-tinh" value="tuyen"><span><b>Tuyến tính</b>50% → 100% trong 4,0–5,5‰ · mục 4.2.5</span></label>
-            </div>
+            <p class="hint" style="margin:0"><b>Tuyến tính</b> từ 0% tại A = 3,5‰ đến 100% tại B = 6,0‰ (mức sàn cho vùng chưa có lịch sử). Tại Sơn Đốc: A = 13,6, B = 16,1 g/L.</p>
           </div>
         </div>
         <div class="scale" aria-label="Quy tắc chi trả">
-          <div class="scale-bar"><div class="s1">0%</div><div class="s2" id="s2">50%</div><div class="s3">100%</div></div>
-          <div class="scale-axis"><span>Dưới 4,0‰</span><span>4–5,5‰</span><span>Từ 5,5‰</span></div>
+          <div class="scale-bar"><div class="s1">0%</div><div class="s2 tuyen" id="s2">0→100%</div><div class="s3">100%</div></div>
+          <div class="scale-axis"><span>Đến 3,5‰</span><span>3,5–6,0‰</span><span>Từ 6,0‰</span></div>
         </div>
       </section>
 
@@ -695,7 +692,7 @@
 <footer>
   <div class="wrap">
     Ảnh tư liệu: bộ ảnh dự án. Font Be Vietnam Pro (SIL OFL). Bản demo PoC. Mỗi số trên sơ đồ là chỉ số S của vùng trạm: trung bình trượt 72 giờ của giá trị đồng thuận (trung vị các nguồn đo), theo mục 4.2.1. Logic chi trả chạy trên trình duyệt để mô phỏng smart contract; khi triển khai sẽ chạy trên blockchain được cấp quyền (mục 4.1.2).
-    Ngưỡng 4,0‰ và 5,5‰ là ngưỡng ví dụ của nhóm. Tên trạm là tên khu vực thuộc Bến Tre cũ (nay thuộc tỉnh Vĩnh Long), không phải trạm quan trắc chính thức.
+    Mốc 3,5‰ và 6,0‰ là mức sàn theo sức chịu mặn của lúa (Bảng KC.4), chưa hiệu chỉnh theo tổn thất cấp hộ. Tên trạm là tên khu vực thuộc Bến Tre cũ (nay thuộc tỉnh Vĩnh Long), không phải trạm quan trắc chính thức.
     Ngoài kịch bản đầu, các kịch bản còn lại là số liệu giả định, chưa phải số đo lịch sử. Tên HTX, số tài khoản, số khối và mã giao dịch ngân hàng trong biên lai là giá trị giả lập. Mã khối dùng SHA-256 khi trình duyệt hỗ trợ Web Crypto; nếu không, dùng mã băm FNV-1a để minh họa và được ghi nhãn riêng.
   </div>
 </footer>
@@ -719,7 +716,7 @@
 <script src="payout.js"></script>
 <script>
 (() => {
-  const { xepMuc, tyLeChiTra, payout, taoHopDong, tinhOracleDaNguon } = BaoHiem;
+  const { MOC, xepMuc, tyLeChiTra, payout, taoHopDong, tinhChiSoVu, tinhOracleDaNguon } = BaoHiem;
   const $ = id => document.getElementById(id);
   const vnd = n => new Intl.NumberFormat('vi-VN').format(n) + ' đ';
   const pm = n => n.toLocaleString('vi-VN', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -731,7 +728,6 @@
   let DL = KICH_BAN[0];     // kịch bản đang chạy
   let TRAM = DL.tram;
   let byId = Object.fromEntries(TRAM.map(t => [t.id, t]));
-  let cachTinh = 'bac';
 
   let chon = TRAM[0].id;
   let ngay = 0;             // đợt đang hiển thị
@@ -862,7 +858,7 @@
     </g>`;
     s += `<g class="front" id="front" style="opacity:0">
       <line x1="0" x2="0" y1="30" y2="276" stroke="var(--on-deep)" stroke-width="1.5" stroke-dasharray="3 5"/>
-      <text id="front-t1" x="10" y="38" fill="var(--warn-d)" font-size="14" font-weight="700">Ranh mặn 4‰</text>
+      <text id="front-t1" x="10" y="38" fill="var(--warn-d)" font-size="14" font-weight="700">Ranh mặn 3,5‰</text>
       <text id="front-t2" class="num" x="10" y="58" fill="var(--on-deep)" font-size="14">vào sâu 0 km</text>
     </g>`;
     s += `<text x="0" y="${giua(0) + 5}" fill="var(--deep)" font-size="14" font-weight="800">Biển</text>`;
@@ -892,18 +888,18 @@
   }
   const ranhMan = k => ranhManTu(doMan, k);
 
-  // ---------- Dải mùa khô: ranh mặn 4‰ qua từng đợt ----------
+  // ---------- Dải mùa khô: ranh mặn 3,5‰ qua từng đợt ----------
   const xNgay = i => X0 + i * (X1 - X0) / (DL.ngay.length - 1);
   let RANH_MUA = [];
   function veMua() {
-    RANH_MUA = DL.ngay.map((_, i) => ranhManTu(Object.fromEntries(TRAM.map(t => [t.id, t.doMan[i]])), 4));
+    RANH_MUA = DL.ngay.map((_, i) => ranhManTu(Object.fromEntries(TRAM.map(t => [t.id, t.doMan[i]])), MOC.demo.a));
     const cao = Math.max(...RANH_MUA) || 1;
     const yR = km => 64 - km / cao * 52; // đỉnh mùa chạm gần mép trên
     const line = RANH_MUA.map((f, i) => `${xNgay(i)},${yR(f).toFixed(1)}`).join(' L');
     let s = `<path d="M${xNgay(0)},64 L${line} L${xNgay(RANH_MUA.length - 1)},64 Z" fill="rgba(255,255,255,.06)"/>`;
     RANH_MUA.forEach((f, i) => { s += `<circle cx="${xNgay(i)}" cy="${yR(f).toFixed(1)}" r="3" fill="var(--warn-d)"><title>${DL.ngay[i]}: ${Math.round(f)} km</title></circle>`; });
     s += `<path d="M${line}" fill="none" stroke="var(--warn-d)" stroke-width="2"/>`;
-    s += `<text x="0" y="20" fill="var(--on-deep-2)" font-size="13">Ranh mặn 4‰</text><text x="0" y="38" fill="var(--on-deep-2)" font-size="13">qua mùa khô</text>`;
+    s += `<text x="0" y="20" fill="var(--on-deep-2)" font-size="13">Ranh mặn 3,5‰</text><text x="0" y="38" fill="var(--on-deep-2)" font-size="13">qua mùa khô</text>`;
     DL.ngay.forEach((d, i) => {
       s += `<text x="${xNgay(i)}" y="86" text-anchor="middle" fill="var(--on-deep-2)" font-size="13" class="num" id="d-${i}">${d}</text>`;
     });
@@ -912,11 +908,11 @@
   }
 
   function capNhatSong() {
-    [[4, 'salt-4'], [5.5, 'salt-55']].forEach(([k, id]) => {
+    [[MOC.demo.a, 'salt-4'], [MOC.demo.b, 'salt-55']].forEach(([k, id]) => {
       const f = ranhMan(k);
       $(id).style.transform = `scaleX(${f ? (xKm(f) - XS) / (X1 - XS) : 0})`;
     });
-    const f4 = ranhMan(4), xf = xKm(f4), trai = xf > 980;
+    const f4 = ranhMan(MOC.demo.a), xf = xKm(f4), trai = xf > 980;
     $('front').style.opacity = f4 >= TRAM[0].km ? 1 : 0; // chưa qua trạm đầu thì chú thích chỉ đè lên chữ
     $('front').style.transform = `translateX(${xf}px)`;
     ['front-t1', 'front-t2'].forEach(id => {
@@ -962,7 +958,7 @@
   }
 
   function capNhatSoDo() {
-    const t = byId[chon], v = doMan[chon], m = xepMuc(v), hd = hopDong[chon], tl = tyLeChiTra(v, cachTinh);
+    const t = byId[chon], v = doMan[chon], m = xepMuc(v), hd = hopDong[chon], tl = m.tyLe;
     $('who').innerHTML = `${t.ten} <span>· chỉ số S · cách cửa sông ${t.km}&nbsp;km</span>`;
     chayso(v);
     $('level').className = 'level l' + m.bac;
@@ -1005,12 +1001,10 @@
     theHe++; chuoiP = Promise.resolve(GOC); soKhoi = 0; banSua = null;
     $('btn-sua').setAttribute('aria-pressed', 'false'); $('btn-sua').textContent = 'Thử sửa một bản ghi cũ';
     $('hp-list').innerHTML = '<p class="hp-empty">Khi hợp đồng chi tiền, chủ nhiệm HTX nhận tin nhắn ở đây. Bấm vào tin để xem biên lai.</p>';
-    try { TRAM.forEach(t => { hopDong[t.id] = taoHopDong({ dienTichHa, soTienMoiHa, cachTinh }); }); } catch { hopDong = {}; }
+    try { TRAM.forEach(t => { hopDong[t.id] = taoHopDong({ dienTichHa, soTienMoiHa }); }); } catch { hopDong = {}; }
     $('ledger').innerHTML = '';
     $('empty').hidden = false;
     $('btn-play').disabled = $('btn-send').disabled = $('btn-oracle').disabled = !hopDong[chon];
-    $('s2').textContent = cachTinh === 'tuyen' ? '50→100%' : '50%';
-    $('s2').classList.toggle('tuyen', cachTinh === 'tuyen');
     hienDot(0);
     veDoiChieu();
     ganTrangThaiChuoi();
@@ -1050,15 +1044,17 @@
     const hd = hopDong[id];
     if (!hd) return;
     const truoc = hd.daTra;
-    const { muc, tyLe, chiThem } = hd.guiSoDo(v);
+    // Mã bản tin: cùng kịch bản, trạm, đợt/nguồn và giá trị thì chỉ xử lý một lần.
+    const maBanTin = [DL.id, id, nhan === 'Oracle' || nhan === 'Tay' ? nhan + DL.ngay[ngay] : nhan, v].join('|');
+    const { muc, tyLe, chiThem, trung } = hd.guiSoDo(v, maBanTin);
     doMan[id] = v;
     const thuCong = nhan === 'Tay' || nhan === 'Oracle';
     if (chiThem === 0 && !thuCong) return; // khi phát lại chỉ ghi sổ những lần có chi tiền, cho gọn
-    const ketQua = chiThem > 0
-      ? (truoc > 0 ? `Mức ${muc.bac}, chi thêm phần chênh` : `Mức ${muc.bac}, chi ${pct(tyLe)}`)
-      : muc.tyLe > 0 ? `Mức ${muc.bac}, đã chi trước đó` : 'Mức 1, không chi';
+    const ketQua = trung ? 'Bản tin trùng, bị từ chối'
+      : chiThem > 0 ? (truoc > 0 ? `Chi thêm phần chênh, lũy kế ${pct(hd.daTra / hd.soTienBaoHiem)}` : `Chi ${pct(tyLe)}`)
+      : muc.tyLe > 0 ? 'Không chi thêm, đã chi trước đó' : 'Chưa tới mốc, không chi';
     themDong(
-      { loai: 'so-do', nhan, id, v, muc, tyLe, chiThem, truoc, daTra: hd.daTra, soTienBaoHiem: hd.soTienBaoHiem, cachTinh, oracle, ketQua, kb: DL.id },
+      { loai: 'so-do', nhan, id, v, muc, tyLe, chiThem, truoc, daTra: hd.daTra, soTienBaoHiem: hd.soTienBaoHiem, oracle, ketQua, kb: DL.id },
       [[nhan], [byId[id].ten], [pm2(v) + '‰', 'r num'], [ketQua, 't' + muc.bac], [chiThem ? vnd(chiThem) : '0 đ', 'r num']],
       chiThem > 0 ? 'chi' : ''
     );
@@ -1074,7 +1070,7 @@
     const hd = hopDong[id];
     if (!hd) return;
     themDong(
-      { loai: 'cho', nhan: 'Oracle', id, oracle, chiThem: 0, truoc: hd.daTra, daTra: hd.daTra, soTienBaoHiem: hd.soTienBaoHiem, cachTinh, ketQua: 'Chờ kiểm tra', kb: DL.id },
+      { loai: 'cho', nhan: 'Oracle', id, oracle, chiThem: 0, truoc: hd.daTra, daTra: hd.daTra, soTienBaoHiem: hd.soTienBaoHiem, ketQua: 'Chờ kiểm tra', kb: DL.id },
       [['Oracle'], [byId[id].ten], ['—', 'r num'], ['Chờ kiểm tra, không chi tự động', 't0'], ['0 đ', 'r num']],
       'cho'
     );
@@ -1116,10 +1112,10 @@
 
   // ---------- Thử số đo khác ----------
   function xemThu() {
-    const v = parseFloat($('try').value), m = xepMuc(v), hd = hopDong[chon], tl = tyLeChiTra(v, cachTinh);
+    const v = parseFloat($('try').value), m = xepMuc(v), hd = hopDong[chon], tl = m.tyLe;
     $('try-val').textContent = pm(v);
     $('try-out').className = 'try-out t' + m.bac;
-    $('try-out').textContent = `Mức ${m.bac} · chi ${pct(tl)}` + (hd ? ` = ${vnd(payout(v, hd.soTienBaoHiem, cachTinh))}` : '');
+    $('try-out').textContent = `Mức ${m.bac} · chi ${pct(tl)}` + (hd ? ` = ${vnd(payout(v, hd.soTienBaoHiem))}` : '');
   }
   $('try').addEventListener('input', xemThu);
   $('btn-send').addEventListener('click', () => {
@@ -1140,7 +1136,17 @@
     if (tinhHuong === 'lech') g = [r2(S * 0.7), S, r2(S * 1.4)];
     return TEN_NGUON.map((ten, i) => ({ ten, giaTri: g[i], ketNoi: ketNoi[i], chuKyHopLe: true }));
   }
-  function ketQuaOracle() { return tinhOracleDaNguon(taoNguon(doMan[chon])); }
+  // Mô phỏng 72 giờ: đồng thuận từng giờ (dao động triều chu kỳ 12 giờ), rồi lấy trung bình trượt 72 giờ.
+  function ketQuaOracle() {
+    const nguon = taoNguon(doMan[chon]);
+    const r = tinhOracleDaNguon(nguon);
+    const chuoi = Array.from({ length: 72 }, (_, h) => {
+      const trieu = 1 + 0.1 * Math.sin(h * Math.PI / 6);
+      return tinhOracleDaNguon(nguon.map(n => ({ ...n, giaTri: n.giaTri * trieu }))).giaTri;
+    });
+    const { S } = tinhChiSoVu(chuoi);
+    return S === null ? { ...r, trangThai: 'CHO_KIEM_TRA', giaTri: null } : { ...r, giaTri: S };
+  }
   function veOracle() {
     $('or-name').textContent = byId[chon].ten;
     $('or-ngay').textContent = DL.ngay[ngay];
@@ -1161,9 +1167,9 @@
     const hd = hopDong[chon];
     if (r.trangThai === 'HOP_LE') {
       const m = xepMuc(r.giaTri);
-      const se = hd ? Math.max(0, payout(r.giaTri, hd.soTienBaoHiem, cachTinh) - hd.daTra) : 0;
+      const se = hd ? Math.max(0, payout(r.giaTri, hd.soTienBaoHiem) - hd.daTra) : 0;
       $('or-res').className = 'or-res ok';
-      $('or-res').innerHTML = `Trung vị <b class="v num">${pm2(r.giaTri)}‰</b> · <b>Hợp lệ</b> (${esc(r.lyDo)}).<br>
+      $('or-res').innerHTML = `S (trung bình trượt 72 giờ) <b class="v num">${pm2(r.giaTri)}‰</b> · <b>Hợp lệ</b> (${esc(r.lyDo)}).<br>
         Nếu gửi: Mức ${m.bac}, ${se ? 'hợp đồng chi thêm <b>' + vnd(se) + '</b>' : 'không phát sinh khoản chi mới'}.
         ${tinhHuong === 'muoi' ? '<br>Cảm biến bị đổ muối báo 15‰ nhưng trung vị không đổi: một nguồn sai không kéo lệch kết quả.' : ''}`;
     } else {
@@ -1194,11 +1200,11 @@
     const stbh = dienTichHa > 0 && soTienMoiHa > 0 ? Math.round(dienTichHa * soTienMoiHa) : 0;
     const tbKhuVuc = DL.ngay.map((_, i) => TRAM.reduce((s, t) => s + t.doMan[i], 0) / TRAM.length);
     const sKhuVuc = Math.max(...tbKhuVuc);
-    const chiKhuVuc = stbh ? payout(sKhuVuc, stbh, cachTinh) : 0;
+    const chiKhuVuc = stbh ? payout(sKhuVuc, stbh) : 0;
     let t1 = 0, t2 = 0, thieu = [], du = [];
     $('cp-rows').innerHTML = TRAM.map(t => {
       const sMax = Math.max(...t.doMan);
-      const chiTram = stbh ? payout(sMax, stbh, cachTinh) : 0; // không thu hồi nên tổng vụ = mức theo đỉnh
+      const chiTram = stbh ? payout(sMax, stbh) : 0; // không thu hồi nên tổng vụ = mức theo đỉnh
       const ch = chiKhuVuc - chiTram;
       t1 += chiTram; t2 += chiKhuVuc;
       if (ch < 0) thieu.push(t.ten); if (ch > 0) du.push(t.ten);
@@ -1234,7 +1240,7 @@
     const r = recMo, h = HTX[r.id] || {}, kb = KICH_BAN.find(k => k.id === r.kb) || DL;
     document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tabMo));
     const { dienTichHa, soTienMoiHa } = docHopDong();
-    const dieuKhoan = `SalinityInsurance v1|${h.maTram}|${r.soTienBaoHiem}|nguong 4.0/5.5|${r.cachTinh}|truot 72h|trung vi 3 nguon|${kb.id}`;
+    const dieuKhoan = `SalinityInsurance v1|${h.maTram}|${r.soTienBaoHiem}|moc 3.5/6.0|tuyen tinh|truot 72h|trung vi 3 nguon|${kb.id}`;
     const policy = '0x' + bam(dieuKhoan);
     const contract = '0x' + bam('SalinityInsurance|deploy', 40);
     const tx = '0x' + (r.hash || bam(noiDung(r)));
@@ -1247,7 +1253,7 @@
       s += `<dl class="kv">
         <dt>Mạng</dt><dd>Blockchain được cấp quyền (mô phỏng, EVM riêng) · mục 4.1.2</dd>
         <dt>Hợp đồng</dt><dd class="mono">SalinityInsurance · ${contract}</dd>
-        <dt>Mã hợp đồng</dt><dd>${esc(maHD)} · ${vnd(r.soTienBaoHiem)} · ${r.cachTinh === 'tuyen' ? 'tuyến tính' : 'bậc thang'}</dd>
+        <dt>Mã hợp đồng</dt><dd>${esc(maHD)} · ${vnd(r.soTienBaoHiem)} · tuyến tính 3,5–6,0‰</dd>
         <dt>Mã băm điều khoản</dt><dd class="mono">${policy}</dd>
         <dt>Khối</dt><dd class="num">#${block.toLocaleString('vi-VN')}</dd>
         <dt>Mã khối (${hashAlgorithm})</dt><dd class="mono">${tx}</dd>
@@ -1263,7 +1269,7 @@
         s += `<table class="or-tab" style="margin-top:6px"><thead><tr><th>Nguồn</th><th class="r">Số đo</th><th>Trạng thái</th><th>Mã băm bản tin (ký số)</th></tr></thead><tbody>` +
           r.oracle.chiTiet.map(n => `<tr><td>${esc(n.ten)}</td><td class="r num">${n.ketNoi ? pm2(n.giaTri) + '‰' : '—'}</td>
             <td>${n.trangThai === 'hop-le' ? 'Đồng thuận' : esc(n.lyDo)}</td><td class="mono">${n.ketNoi ? '0x' + bam(n.ten + n.giaTri + r.stt, 16) : '—'}</td></tr>`).join('') +
-          `</tbody></table><p class="hint" style="margin:8px 0 0">${esc(r.oracle.lyDo)}${r.oracle.trangThai === 'HOP_LE' ? ' · trung vị ' + pm2(r.oracle.giaTri) + '‰' : ''}</p>`;
+          `</tbody></table><p class="hint" style="margin:8px 0 0">${esc(r.oracle.lyDo)}${r.oracle.trangThai === 'HOP_LE' ? ' · S 72 giờ ' + pm2(r.oracle.giaTri) + '‰' : ''}</p>`;
       } else if (r.nhan === 'Tay') {
         s += `<p class="hint" style="margin:6px 0 0">Chỉ số gửi tay bằng công cụ "Thử một chỉ số khác" (dùng khi hỏi đáp, không qua Oracle).</p>`;
       } else {
@@ -1294,14 +1300,14 @@
       } else {
         s += `<p>Không phát sinh lệnh chi ở bản ghi này.</p><p class="hint">${r.loai === 'cho'
           ? 'Dữ liệu chưa đồng thuận nên hợp đồng không gửi lệnh sang ngân hàng. Sau giám định bổ sung, nếu đủ điều kiện sẽ có bản ghi chi trả mới.'
-          : r.muc && r.muc.tyLe > 0 ? 'Mức này đã được chi trước đó, hợp đồng không chi lặp.' : 'Chỉ số dưới ngưỡng 4,0‰.'}</p>`;
+          : r.muc && r.muc.tyLe > 0 ? 'Mức này đã được chi trước đó hoặc bản tin trùng, hợp đồng không chi lặp.' : 'Chỉ số chưa vượt mốc 3,5‰.'}</p>`;
       }
     } else {
       const msg = r.loai === 'cho'
         ? `[BH Do man] ${h.ten}: du lieu tram ${h.maTram} chua dong thuan (${r.oracle.lyDo}). Ho so chuyen kiem tra bo sung, HTX khong can nop giay to. Se bao ket qua qua tin nhan nay.`
         : r.chiThem > 0
           ? `[BH Do man] ${h.ten}: chi so man vung ${h.maTram} ngay ${r.nhan.match(/\//) ? r.nhan : 'hom nay'} dat ${pm2(r.v)}‰ (Muc ${r.muc.bac}). Hop dong da chi ${vnd(r.chiThem)} vao TK ${h.nganHang} ${h.taiKhoan.slice(-4)}. Luy ke vu: ${vnd(r.daTra)}/${vnd(r.soTienBaoHiem)}. Ma GD: ${bankId}.`
-          : `[BH Do man] ${h.ten}: chi so man vung ${h.maTram} dat ${pm2(r.v)}‰ (Muc ${r.muc.bac}). ${r.muc.tyLe > 0 ? 'Muc nay da duoc chi truoc do.' : 'Duoi nguong 4,0‰, chua phat sinh chi tra.'}`;
+          : `[BH Do man] ${h.ten}: chi so man vung ${h.maTram} dat ${pm2(r.v)}‰ (Muc ${r.muc.bac}). ${r.muc.tyLe > 0 ? 'Muc nay da duoc chi truoc do.' : 'Chua vuot moc 3,5‰, chua phat sinh chi tra.'}`;
       s += `<div class="phone"><div class="phone-in"><div class="phone-top">Zalo OA / SMS · ${esc(h.sdt || '')}</div>
         <div class="bubble">${esc(msg)}<small>${esc(thoiDiem(r))}</small></div></div></div>
         <p class="hint" style="margin:14px 0 0;text-align:center">Nông dân không cần ví điện tử hay hiểu blockchain: chỉ nhận tin nhắn và tiền VNĐ qua HTX (mục 6.5).</p>`;
@@ -1333,7 +1339,6 @@
   $('btn-play').addEventListener('click', phatLai);
   $('btn-reset').addEventListener('click', () => { dung(); moVu(); });
   ['dien-tich', 'so-tien-ha'].forEach(id => $(id).addEventListener('change', () => { dung(); moVu(); }));
-  document.querySelectorAll('input[name="cach-tinh"]').forEach(r => r.addEventListener('change', () => { cachTinh = r.value; dung(); moVu(); }));
   $('kich-ban').addEventListener('change', e => { dung(); datKichBan(e.target.value); moVu(); });
 
   veSong();

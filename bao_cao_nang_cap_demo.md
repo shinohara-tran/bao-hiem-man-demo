@@ -14,7 +14,7 @@ Nhằm chuyển hóa toàn diện các luận điểm lý thuyết từ Phần 1
 5. **Module Đối chiếu Định lượng Rủi ro Cơ sở: Cụm trạm vs. Trung bình Huyện (Mục 1.2.2 & 3.1.4)**
 
 > [!NOTE]
-> **Nguyên tắc bảo toàn tính nhất quán:** Kịch bản mặc định (`Mùa khô minh họa`) vẫn giữ nguyên 100% số liệu gốc (5 trạm, 9 đợt, tổng chi **150.000.000 đ**), khớp tuyệt đối với Bảng 5.2 và Bảng 5.3 trong báo cáo chính.
+> **Nguyên tắc bảo toàn tính nhất quán:** Kịch bản mặc định (`Mùa khô minh họa`) vẫn giữ nguyên số đo gốc (5 trạm, 9 đợt); tổng chi theo biểu mới là **156.000.000 đ**, khớp Bảng KC.8 (biểu cũ: 150.000.000 đ).
 
 ---
 
@@ -36,28 +36,24 @@ Nhằm chuyển hóa toàn diện các luận điểm lý thuyết từ Phần 1
 
 ---
 
-### 2.2. Module Công thức Tuyến tính giảm "Hiệu ứng Vách đá" (Mục 4.2.5)
-* **Vấn đề giải quyết:** Khắc phục nhược điểm của biểu chi trả bậc thang cứng (Cliff Effect) — nơi $S = 3,99‰$ nhận $0$ đ nhưng $S = 4,00‰$ nhận $50\%$ (chênh lệch $0,01‰$ tạo bước nhảy 30 triệu đồng).
-* **Công thức triển khai trong `payout.js` (`tyLeChiTra`):**
-  * Với $S < 4,0‰$: Tỷ lệ chi trả $= 0\%$.
-  * Với $4,0‰ \le S < 5,5‰$:
-    $$\text{Tỷ lệ chi trả} = 50\% + \frac{S - 4,0}{5,5 - 4,0} \times 50\%$$
-    *(Ví dụ: $S = 4,75‰ \Rightarrow$ Tỷ lệ chi trả $= 75\%$, thay vì đứng yên ở 50% như biểu bậc thang).*
-  * Với $S \ge 5,5‰$: Tỷ lệ chi trả $= 100\%$.
-* **Tính năng trên giao diện:** Người dùng có thể chuyển đổi bằng 1 cú nhấp giữa chế độ `Bậc thang` và `Tuyến tính` để quan sát sự thay đổi của thanh thước đo và tổng tiền chi trả mùa vụ.
+### 2.2. Biểu chi trả tuyến tính theo mốc A, B (Bảng KC.11)
+* Tỷ lệ = 0% nếu S ≤ A; (S − A) / (B − A) nếu A < S < B; 100% nếu S ≥ B. Không còn bước nhảy tại mốc.
+* Demo dùng mức sàn A = 3,5‰, B = 6,0‰. Sơn Đốc: A = 13,6, B = 16,1 g/L.
+* S là giá trị lớn nhất của trung bình trượt 72 giờ (`tinhChiSoVu`).
+* Smart contract `contracts/SalinityInsurance.sol` lưu hợp đồng, ghi nhận mức chi và chống chi trùng.
 
 ---
 
 ### 2.3. Module Đa kịch bản & Mô phỏng Backtest Mùa vụ (Mục 6.3)
 Nhóm đã bổ sung 4 bộ dữ liệu giả định trong `data.js` bên cạnh kịch bản gốc, mô phỏng các hình thái thời tiết cực đoan phục vụ bài toán định phí:
 
-| Mã Kịch bản | Tên hiển thị | Đặc điểm diễn biến mặn | Tổng chi (Bậc thang) | Tổng chi (Tuyến tính) |
-| :--- | :--- | :--- | :---: | :---: |
-| `minh-hoa` | **Mùa khô minh họa** (Báo cáo mục 5) | Đỉnh mặn tháng 3, vào sâu 40 km | **150 triệu đ** | 168 triệu đ |
-| `han-man-2016` | **Giả định kiểu hạn mặn 2015–2016** | Mặn xâm nhập sâu 60 km, 4 trạm vượt ngưỡng | **210 triệu đ** | 226 triệu đ |
-| `han-man-2020` | **Giả định kiểu hạn mặn 2019–2020** | Mặn đến sớm, kéo dài, 4 trạm đạt đỉnh | **240 triệu đ** | 240 triệu đ |
-| `man-cuc-bo` | **Giả định mặn cục bộ ven biển** | Chỉ Bình Đại bị mặn nặng, nội đồng an toàn | **60 triệu đ** | 60 triệu đ |
-| `nam-thuan-loi` | **Giả định năm thủy văn thuận lợi** | Toàn bộ các trạm đều dưới 4,0‰ | **0 đ** | 0 đ |
+| Mã Kịch bản | Tên hiển thị | Tổng chi (3,5–6,0‰) |
+| :--- | :--- | :---: |
+| `minh-hoa` | Mùa khô minh họa | **156 triệu đ** |
+| `han-man-2016` | Giả định kiểu hạn mặn 2015–2016 | **211,2 triệu đ** |
+| `han-man-2020` | Giả định kiểu hạn mặn 2019–2020 | **237,6 triệu đ** |
+| `man-cuc-bo` | Giả định mặn cục bộ ven biển | **67,2 triệu đ** |
+| `nam-thuan-loi` | Giả định năm thủy văn thuận lợi (không vượt 3,5‰) | **0 đ** |
 
 *(Lưu ý khoa học: Báo cáo ghi rõ các kịch bản 2016, 2020 là số liệu giả định theo mô tả định tính, chưa phải chuỗi số đo quan trắc thực tế).*
 
@@ -81,8 +77,8 @@ Khi người dùng nhấp chuột vào bất kỳ dòng nào trên cuốn **Sổ
 
 ### 2.5. Module Đối chiếu Định lượng: Cụm trạm vs. "Trung bình Huyện" (Mục 3.1.4)
 Bảng đối chiếu ở chân trang tự động tính toán chỉ số trung bình của 5 trạm và so sánh kết quả:
-* **Tại kịch bản minh họa:** Chỉ số đỉnh trung bình huyện đạt $4,60‰$ (Mức 2). Nếu chi theo trung bình huyện, cả 5 HTX đều nhận 30 triệu đồng $\rightarrow$ Hai trạm chịu thiệt hại nặng nhất (Bình Đại và Ba Tri) bị **chi thiếu 30 triệu đồng/HTX**, trong khi hai trạm nội đồng an toàn (Giồng Trôm, Chợ Lách) lại được **nhận thừa 30 triệu đồng/HTX**.
-* **Tại kịch bản mặn cục bộ ven biển:** Trung bình huyện chỉ đạt $2,96‰ < 4,0‰ \rightarrow$ Chi 0 đồng. Hộ tại Bình Đại mất trắng nhưng **không được bồi thường đồng nào** theo cơ chế truyền thống.
+* **Tại kịch bản minh họa:** đỉnh bình quân 5 trạm là 4,60‰, mỗi HTX nhận 26,4 triệu đồng. Bình Đại và Ba Tri bị chi thiếu 33,6 triệu mỗi HTX, Thạnh Phú thiếu 7,2 triệu; Giồng Trôm nhận thừa 24 triệu, Chợ Lách thừa 26,4 triệu.
+* **Tại kịch bản mặn cục bộ ven biển:** bình quân chỉ 2,96‰ ≤ 3,5‰ nên chi 0 đồng, dù Bình Đại đạt 6,6‰.
 * **Thanh đo thời gian giải ngân:** Trực quan hóa sự vượt trội về thời gian đưa dòng vốn trở lại tái sản xuất:
   * Quy trình giám định truyền thống: **20–35 ngày**.
   * Trần pháp lý Nghị định 346/2026/NĐ-CP: **15 ngày làm việc**.
@@ -91,10 +87,9 @@ Bảng đối chiếu ở chân trang tự động tính toán chỉ số trung 
 ---
 
 ## 3. KẾT QUẢ KIỂM THỬ HỆ THỐNG
-* Toàn bộ 28 kịch bản kiểm thử tự động (Unit Tests) trong `payout.js` đều vượt qua (`passed`):
-  * 14 kiểm thử gốc: Xếp mức, tính tiền, kiểm tra điểm biên ($3,99‰$, $4,0‰$, $5,49‰$, $5,5‰$), từ chối số âm/NaN, chi phần chênh lệch, không thu hồi khi mặn rút.
-  * 14 kiểm thử nâng cấp: Thuật toán trung vị chẵn/lẻ, lọc chữ ký số, tính năng chống đổ muối, xử lý mất kết nối, cơ chế chuyển trạng thái `CHO_KIEM_TRA`, và tính toán tỷ lệ chi trả tuyến tính.
-* Cú pháp JavaScript trên `index.html` được kiểm tra độc lập và tương thích mượt mà trên các trình duyệt hiện đại.
+* `node payout.js`: 39 kiểm tra đều đạt.
+* `node contracts/SalinityInsurance.test.js`: smart contract đạt các ca mức chi, phân quyền, chống chi trùng.
+* Kiểm thử chỉ cho biết công thức tính đúng, không chứng minh mốc khớp thiệt hại thực tế.
 
 ---
 

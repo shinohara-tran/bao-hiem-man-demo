@@ -1,51 +1,89 @@
 // Logic chi trả của hợp đồng bảo hiểm lúa theo độ mặn.
-// Mô phỏng đúng việc smart contract sẽ làm: nhận số đo, xếp mức, tính tiền chi.
-// Ngưỡng lấy theo sheet nhóm, mục 4.2 (ngưỡng ví dụ, chưa dựa trên số liệu nông học).
+// Tham số theo tài liệu "Kiểm chứng mốc chi trả", Bảng KC.11. Cùng logic với contracts/SalinityInsurance.sol.
 (function (root) {
-  const MUC = [
-    { tu: 0, ten: 'An toàn', tyLe: 0 },
-    { tu: 4.0, ten: 'Thiệt hại một phần', tyLe: 0.5 },
-    { tu: 5.5, ten: 'Mất trắng', tyLe: 1 },
-  ];
+  // A: mốc bắt đầu chi, B: mốc chi hết (g/L, coi xấp xỉ ‰).
+  const MOC = {
+    demo:    { a: 3.5,  b: 6.0 },  // mức sàn, vùng chưa có lịch sử
+    sonDoc:  { a: 13.6, b: 16.1 }, // chỉ áp cho đúng trạm Sơn Đốc
+  };
 
-  // doMan tính bằng ‰ (g/l).
-  function xepMuc(doMan) {
-    if (!Number.isFinite(doMan) || doMan < 0) throw new RangeError('Độ mặn không hợp lệ: ' + doMan);
-    let i = 0;
-    while (i + 1 < MUC.length && doMan >= MUC[i + 1].tu) i++;
-    return { bac: i + 1, ten: MUC[i].ten, tyLe: MUC[i].tyLe };
+  // Phân vị nội suy như Excel PERCENTILE.INC (tài liệu không nêu cách nội suy).
+  function phanVi(arr, p) {
+    const x = arr.slice().sort((m, n) => m - n), i = (x.length - 1) * p, lo = Math.floor(i);
+    return x[lo] + (x[Math.ceil(i)] - x[lo]) * (i - lo);
   }
 
-  // Tỷ lệ chi theo cách tính.
-  // 'bac'   : biểu bậc thang 0% / 50% / 100% (mục 4.2.2, mặc định).
-  // 'tuyen' : tuyến tính trong khoảng 4,0–5,5‰, từ 50% lên 100% (mục 4.2.5: S = 4,75‰ ≈ 75%).
-  function tyLeChiTra(doMan, cachTinh = 'bac') {
-    const muc = xepMuc(doMan);
-    if (cachTinh !== 'tuyen' || muc.bac !== 2) return muc.tyLe;
-    const lo = MUC[1].tu, hi = MUC[2].tu;
-    return Math.min(1, 0.5 + (doMan - lo) / (hi - lo) * 0.5);
+  // Mục 2.2: A = max(3,5; P80), B = max(6,0; A + 2,5; P95), làm tròn một chữ số.
+  function mocTheoTram(lichSuS) {
+    if (!Array.isArray(lichSuS) || !lichSuS.length || !lichSuS.every(v => Number.isFinite(v) && v >= 0))
+      throw new RangeError('Lịch sử chỉ số không hợp lệ');
+    const tron = v => Math.round(v * 10) / 10;
+    const a = tron(Math.max(MOC.demo.a, phanVi(lichSuS, 0.8)));
+    return { a, b: tron(Math.max(MOC.demo.b, a + 2.5, phanVi(lichSuS, 0.95))) };
   }
 
-  function payout(doMan, soTienBaoHiem, cachTinh = 'bac') {
-    return Math.round(tyLeChiTra(doMan, cachTinh) * soTienBaoHiem);
+  function kiemTraSoDo(S) {
+    if (!Number.isFinite(S) || S < 0) throw new RangeError('Độ mặn không hợp lệ: ' + S);
   }
 
-  // Một hợp đồng cho một vụ: mức tăng thì chỉ chi phần chênh, không bao giờ chi hai lần.
-  function taoHopDong({ dienTichHa, soTienMoiHa, cachTinh = 'bac' }) {
+  // Số nguyên phần trăm g/L, giống hệt cách smart contract tính.
+  const x100 = v => Math.round(v * 100);
+
+  function tyLeChiTra(S, moc = MOC.demo) {
+    kiemTraSoDo(S);
+    const a = x100(moc.a), b = x100(moc.b);
+    return Math.min(1, Math.max(0, (x100(S) - a) / (b - a)));
+  }
+
+  function payout(S, soTienBaoHiem, moc = MOC.demo) {
+    kiemTraSoDo(S);
+    const a = x100(moc.a), b = x100(moc.b);
+    const phan = Math.min(b - a, Math.max(0, x100(S) - a));
+    return Math.floor(soTienBaoHiem * phan / (b - a));
+  }
+
+  function xepMuc(S, moc = MOC.demo) {
+    const tyLe = tyLeChiTra(S, moc);
+    const bac = tyLe === 0 ? 1 : tyLe < 1 ? 2 : 3;
+    return { bac, ten: ['Chưa tới mốc chi', 'Chi một phần', 'Chi tối đa'][bac - 1], tyLe };
+  }
+
+  // Một hợp đồng cho một vụ: chỉ chi phần chênh khi S tăng; một bản tin (maBanTin) chỉ được xử lý một lần.
+  function taoHopDong({ dienTichHa, soTienMoiHa, moc = MOC.demo }) {
     if (!(dienTichHa > 0) || !(soTienMoiHa > 0)) throw new RangeError('Diện tích và số tiền bảo hiểm phải lớn hơn 0');
+    if (!(moc.b > moc.a)) throw new RangeError('Mốc B phải lớn hơn mốc A');
     const soTienBaoHiem = Math.round(dienTichHa * soTienMoiHa);
+    const daXuLy = new Set();
     let daTra = 0;
     return {
       soTienBaoHiem,
-      cachTinh,
+      moc,
       get daTra() { return daTra; },
-      guiSoDo(doMan) {
-        const muc = xepMuc(doMan);
-        const tyLe = tyLeChiTra(doMan, cachTinh);
-        const chiThem = Math.max(0, payout(doMan, soTienBaoHiem, cachTinh) - daTra);
+      guiSoDo(S, maBanTin) {
+        const muc = xepMuc(S, moc);
+        const trung = maBanTin !== undefined && daXuLy.has(maBanTin);
+        const chiThem = trung ? 0 : Math.max(0, payout(S, soTienBaoHiem, moc) - daTra);
+        if (maBanTin !== undefined) daXuLy.add(maBanTin);
         daTra += chiThem;
-        return { muc, tyLe, chiThem, daTra };
+        return { muc, tyLe: muc.tyLe, chiThem, daTra, trung };
       },
+    };
+  }
+
+  // ---------- Trung bình trượt 72 giờ (mục 3) ----------
+  // chuoi: giá trị đồng thuận cách đều nhau, null nếu thiếu. soMau = số mẫu trong 72 giờ (đo theo giờ: 72; 2 giờ/lần: 36).
+  // Cửa sổ thiếu dù chỉ một mẫu thì không tính. S = max các trung bình trượt; không có cửa sổ đủ thì S = null.
+  function tinhChiSoVu(chuoi, soMau = 72) {
+    const truot = chuoi.map((_, t) => {
+      if (t < soMau - 1) return null;
+      const w = chuoi.slice(t - soMau + 1, t + 1);
+      return w.every(v => Number.isFinite(v) && v >= 0) ? w.reduce((m, v) => m + v, 0) / soMau : null;
+    });
+    const du = truot.filter(v => v !== null);
+    return {
+      truot,
+      S: du.length ? Math.round(Math.max(...du) * 100) / 100 : null,
+      cuaSoThieu: Math.max(0, chuoi.length - soMau + 1) - du.length, // > 0: cần "chờ kiểm tra"
     };
   }
 
@@ -96,7 +134,7 @@
       lyDo: `${dongThuan}/${tongNguon} nguồn đồng thuận` };
   }
 
-  const api = { MUC, xepMuc, tyLeChiTra, payout, taoHopDong, trungVi, tinhOracleDaNguon };
+  const api = { MOC, mocTheoTram, xepMuc, tyLeChiTra, payout, taoHopDong, tinhChiSoVu, trungVi, tinhOracleDaNguon };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.BaoHiem = api;
 
@@ -106,33 +144,36 @@
     let soKiemTra = 0;
     const kt = (f) => { f(); soKiemTra++; };
 
-    // --- 14 kiểm tra gốc (báo cáo mục 5.3) ---
-    kt(() => assert.strictEqual(xepMuc(0).bac, 1));
-    kt(() => assert.strictEqual(xepMuc(3.99).bac, 1));
-    kt(() => assert.strictEqual(xepMuc(4.0).bac, 2));
-    kt(() => assert.strictEqual(xepMuc(5.49).bac, 2));
-    kt(() => assert.strictEqual(xepMuc(5.5).bac, 3));
-    kt(() => assert.strictEqual(payout(4.6, 10000000), 5000000));
+    // --- Giá trị kiểm tra Bảng KC.11, KC.5, KC.8 ---
+    const T = 60000000;
+    for (const [S, tien] of [[3.49, 0], [3.5, 0], [3.6, 2400000], [4.75, 30000000], [4.9, 33600000], [6.0, T], [7.1, T]])
+      kt(() => assert.strictEqual(payout(S, T), tien));
+    for (const [S, tien] of [[13.6, 0], [14.0, 9600000], [14.85, 30000000], [15.5, 45600000], [16.1, T]])
+      kt(() => assert.strictEqual(payout(S, T, MOC.sonDoc), tien));
+    kt(() => assert.strictEqual([7.1, 6.0, 4.9, 3.6, 1.4].reduce((m, v) => m + payout(v, T), 0), 156000000));
     kt(() => assert.throws(() => xepMuc(-1)));
     kt(() => assert.throws(() => xepMuc(NaN)));
 
-    const hd = taoHopDong({ dienTichHa: 2, soTienMoiHa: 10000000 });
-    kt(() => assert.strictEqual(hd.guiSoDo(3.2).chiThem, 0));
-    kt(() => assert.strictEqual(hd.guiSoDo(4.5).chiThem, 10000000)); // lên mức 2: chi 50%
-    kt(() => assert.strictEqual(hd.guiSoDo(4.8).chiThem, 0));        // vẫn mức 2: không chi lặp
-    kt(() => assert.strictEqual(hd.guiSoDo(6.1).chiThem, 10000000)); // lên mức 3: chi phần chênh
-    kt(() => assert.strictEqual(hd.guiSoDo(3.0).chiThem, 0));        // mặn giảm: không thu hồi, không chi thêm
-    kt(() => assert.strictEqual(hd.daTra, 20000000));
+    // --- Mốc theo trạm ---
+    kt(() => assert.deepStrictEqual(mocTheoTram([1, 2, 3]), { a: 3.5, b: 6 }));
+    kt(() => assert.deepStrictEqual(mocTheoTram([10, 10, 10, 10, 10]), { a: 10, b: 12.5 }));
+    kt(() => assert.throws(() => mocTheoTram([])));
 
-    // --- Cách tính tuyến tính (mục 4.2.5) ---
-    kt(() => assert.strictEqual(tyLeChiTra(3.99, 'tuyen'), 0));
-    kt(() => assert.strictEqual(tyLeChiTra(4.0, 'tuyen'), 0.5));
-    kt(() => assert.strictEqual(payout(4.75, 60000000, 'tuyen'), 45000000)); // 75%
-    kt(() => assert.strictEqual(tyLeChiTra(5.5, 'tuyen'), 1));
-    const hdT = taoHopDong({ dienTichHa: 2, soTienMoiHa: 30000000, cachTinh: 'tuyen' });
-    kt(() => assert.strictEqual(hdT.guiSoDo(4.75).chiThem, 45000000));
-    kt(() => assert.strictEqual(hdT.guiSoDo(5.5).chiThem, 15000000));  // chỉ chi phần chênh
-    kt(() => assert.strictEqual(hdT.guiSoDo(4.2).chiThem, 0));         // giảm: không thu hồi
+    // --- Chi phần chênh, không chi trùng, không thu hồi ---
+    const hd = taoHopDong({ dienTichHa: 2, soTienMoiHa: 30000000 });
+    kt(() => assert.strictEqual(hd.guiSoDo(4.75, 'r1').chiThem, 30000000));
+    kt(() => assert.strictEqual(hd.guiSoDo(4.75, 'r2').chiThem, 0));
+    kt(() => assert.strictEqual(hd.guiSoDo(6.0, 'r1').trung, true));
+    kt(() => assert.strictEqual(hd.guiSoDo(6.0, 'r3').chiThem, 30000000));
+    kt(() => assert.strictEqual(hd.guiSoDo(3.0, 'r4').chiThem, 0));
+    kt(() => assert.strictEqual(hd.daTra, 60000000));
+
+    // --- Trung bình trượt 72 giờ ---
+    kt(() => assert.strictEqual(tinhChiSoVu(Array(71).fill(5)).S, null));
+    kt(() => assert.strictEqual(tinhChiSoVu(Array(72).fill(5)).S, 5));
+    kt(() => assert.strictEqual(tinhChiSoVu([...Array(72).fill(4), ...Array(36).fill(6)]).S, 5));
+    kt(() => { const c = Array(73).fill(5); c[0] = null; const r = tinhChiSoVu(c); assert.strictEqual(r.S, 5); assert.strictEqual(r.cuaSoThieu, 1); });
+    kt(() => assert.strictEqual(tinhChiSoVu(Array(36).fill(5), 36).S, 5));
 
     // --- Oracle đa nguồn (mục 4.3.1) ---
     const N = (a, b, c) => [a, b, c].map((v, i) => ({ ten: 'N' + i, giaTri: v, ketNoi: true, chuKyHopLe: true }));
