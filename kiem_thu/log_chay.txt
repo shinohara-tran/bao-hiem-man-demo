@@ -1,0 +1,78 @@
+Kiểm thử mô hình, 2026-12-05T08:11:52.959Z, commit 5daa978 05/12/2026 04:37
+
+A. KIỂM THỬ CHỨC NĂNG (dữ liệu mô phỏng)
+PASS TC01 [Mức chi 0% / 50% / 100%] Dưới mốc A: không chi
+PASS TC02 [Mức chi 0% / 50% / 100%] Giữa A và B: chi 50%
+PASS TC03 [Mức chi 0% / 50% / 100%] Tại B: chi 100%
+PASS TC04 [Mức chi 0% / 50% / 100%] Trên B: không chi quá số tiền bảo hiểm
+PASS TC05 [Mức chi 0% / 50% / 100%] Mốc riêng Sơn Đốc: chi 50%
+PASS TC06 [Mức chi 0% / 50% / 100%] Mốc riêng Sơn Đốc: chi 76%
+PASS TC07 [Mức chi 0% / 50% / 100%] Tổng 5 vùng demo khớp Bảng KC.8
+PASS TC08 [Giá trị đúng tại ngưỡng] Sát dưới A
+PASS TC09 [Giá trị đúng tại ngưỡng] Đúng tại A: chưa chi (KC.5: "từ A trở xuống 0")
+PASS TC10 [Giá trị đúng tại ngưỡng] Sát trên A: chi rất nhỏ, không có bước nhảy
+PASS TC11 [Giá trị đúng tại ngưỡng] Sát dưới B
+PASS TC12 [Giá trị đúng tại ngưỡng] Đúng tại B
+PASS TC13 [Giá trị đúng tại ngưỡng] Đúng tại A Sơn Đốc
+PASS TC14 [Giá trị đúng tại ngưỡng] Đúng tại B Sơn Đốc
+PASS TC15 [Giá trị đúng tại ngưỡng] Sai số dấu phẩy động tại A không làm phát sinh chi
+PASS TC16 [Giá trị đúng tại ngưỡng] Bước nhảy lớn nhất khi S lệch 0,01‰ (bản cũ: 30 triệu)
+PASS TC17 [Giá trị đúng tại ngưỡng] Độ mặn âm bị từ chối
+PASS TC18 [Giá trị đúng tại ngưỡng] Độ mặn không phải số bị từ chối
+PASS TC19 [Giá trị đúng tại ngưỡng] Hợp đồng có B ≤ A bị từ chối
+PASS TC20 [Giá trị đúng tại ngưỡng] Tính lại mốc Sơn Đốc từ 21 chỉ số vụ (mục 2.2)
+PASS TC21 [Dữ liệu bất thường từ một nguồn Oracle] Đổ muối vào cảm biến: trung vị không bị kéo lên
+PASS TC22 [Dữ liệu bất thường từ một nguồn Oracle] Một nguồn bị kéo xuống: vẫn ra đúng chỉ số
+PASS TC23 [Dữ liệu bất thường từ một nguồn Oracle] Một nguồn sai chữ ký số: bị loại
+PASS TC24 [Dữ liệu bất thường từ một nguồn Oracle] Một nguồn gửi giá trị âm: bị loại
+PASS TC25 [Dữ liệu bất thường từ một nguồn Oracle] Một nguồn gửi giá trị rỗng: bị loại
+PASS TC26 [Dữ liệu bất thường từ một nguồn Oracle] Lệch đúng ±15% vẫn được tính là đồng thuận
+PASS TC27 [Không đạt đồng thuận 2/3] Ba nguồn mâu thuẫn
+PASS TC28 [Không đạt đồng thuận 2/3] Hai nguồn lệch về hai phía, chỉ 1/3 đồng thuận
+PASS TC29 [Không đạt đồng thuận 2/3] Chờ kiểm tra thì không phát sinh chi trả
+PASS TC30 [Thiếu dữ liệu] Mất kết nối 2/3 nguồn
+PASS TC31 [Thiếu dữ liệu] Chỉ cấu hình 2 nguồn
+PASS TC32 [Thiếu dữ liệu] Không có nguồn nào
+PASS TC33 [Thiếu dữ liệu] Chưa đủ cửa sổ 72 giờ: chưa có chỉ số
+PASS TC34 [Thiếu dữ liệu] Vừa đủ 72 giờ
+PASS TC35 [Thiếu dữ liệu] Mất 1 giờ ở giữa: không có cửa sổ đủ, báo thiếu
+PASS TC36 [Thiếu dữ liệu] Chuỗi rỗng không gây lỗi
+PASS TC37 [Thiếu dữ liệu] Gai nhiễu 1 giờ bị trung bình 72 giờ làm phẳng
+PASS TC38 [Thiếu dữ liệu] Chuỗi đo 2 giờ/lần: cửa sổ 72 giờ = 36 mẫu
+PASS TC39 [Chuyển mức chi và chống chi trùng] Lên 50%: chi lần đầu
+PASS TC40 [Chuyển mức chi và chống chi trùng] Lên 100%: chỉ chi phần chênh
+PASS TC41 [Chuyển mức chi và chống chi trùng] Gửi lại đúng bản tin cũ
+PASS TC42 [Chuyển mức chi và chống chi trùng] Bản tin cũ bị sửa số: vẫn bị chặn
+PASS TC43 [Chuyển mức chi và chống chi trùng] Mặn giảm: không thu hồi
+PASS TC44 [Chuyển mức chi và chống chi trùng] Mặn tăng tiếp khi đã chi đủ: không chi thêm
+PASS TC45 [Chuyển mức chi và chống chi trùng] Chi nhiều bước cộng lại đúng bằng chi một lần
+PASS TC46 [Chuyển mức chi và chống chi trùng] Mã bản tin của hợp đồng này không chặn hợp đồng khác
+PASS TC47 [Tích hợp: 3 nguồn theo giờ → Oracle → 72 giờ → chi trả] Lỗi rời rạc: hệ thống vẫn ra S đúng và chi đúng
+PASS TC48 [Tích hợp: 3 nguồn theo giờ → Oracle → 72 giờ → chi trả] Hai lỗi trùng giờ: giờ đó chờ kiểm tra, cửa sổ chứa nó bị báo thiếu
+PASS TC49 [Smart Contract (Solidity, chuỗi giả lập ganache)] Bộ test của contract: tạo hợp đồng, trùng vụ, sai quyền, bản tin trùng, phần chênh, không thu hồi, chờ kiểm tra, xác nhận ngân hàng một lần
+PASS TC50 [Smart Contract (Solidity, chuỗi giả lập ganache)] entitlement() trên chuỗi khớp payout() của JS, Mốc demo 3,5–6,0‰
+PASS TC51 [Smart Contract (Solidity, chuỗi giả lập ganache)] entitlement() trên chuỗi khớp payout() của JS, Mốc Sơn Đốc 13,6–16,1 g/L
+
+B. BACKTEST SƠN ĐỐC (dữ liệu thực đo)
+     Bản cũ: bậc thang 4,0 / 5,5‰: có chi 20/21, chi 100% 16/21, TB 51,43 tr, tổng 1.080 tr
+     Tuyến tính mức sàn 3,5–6,0‰: có chi 21/21, chi 100% 15/21, TB 52,54 tr, tổng 1.103,28 tr
+     Mốc theo trạm 13,6–16,1 g/L: có chi 5/21, chi 100% 1/21, TB 7,29 tr, tổng 153,12 tr
+PASS Bản cũ 4,0/5,5‰: số vụ có chi / chi 100% / chi TB (triệu): tài liệu 20/21 · 16/21 · 51,4, code 20/21 · 16/21 · 51,4
+PASS Tuyến tính 3,5–6,0‰: số vụ có chi / chi 100% / chi TB (triệu): tài liệu 21/21 · 15/21 · 52,5, code 21/21 · 15/21 · 52,5
+PASS Mốc theo trạm: số vụ có chi / chi 100% / chi TB (triệu): tài liệu 5/21 · 1/21 · 7,3, code 5/21 · 1/21 · 7,3
+PASS Tổng chi 21 vụ, bản cũ / mốc theo trạm (triệu): tài liệu 1.080 / 153, code 1.080 / 153
+PASS S 72 giờ vụ 2004 (g/L): tài liệu 10,9, code 10,92
+PASS S 72 giờ vụ 2005 (g/L): tài liệu 16,1, code 16,09
+PASS S 72 giờ vụ 2010 (g/L): tài liệu 13,6, code 13,63
+PASS S 72 giờ vụ 2013 (g/L): tài liệu 13,7, code 13,73
+PASS S 72 giờ vụ 2016 (g/L): tài liệu 19,1, code 19,08
+PASS Vụ 2016 được chi đủ theo mốc trạm: tài liệu 60 triệu, code 60 tr
+PASS Vụ có chi (mốc trạm) và có số so sánh: số vụ giảm ≥ 30%: tài liệu 1/4, code 1/4
+PASS Số vụ phù hợp (có chi ⇔ giảm ≥ 30%) / số vụ không giảm nặng: tài liệu 15/18 · 17, code 15/18 · 17
+LỆCH Tương quan hạng S và mức giảm năng suất, 18 vụ / bỏ 2016: tài liệu 0,64 / 0,56, code 0,63 / 0,54
+     Code dùng hạng trung bình khi trùng hạng (Spearman chuẩn, như RANK.AVG). Nhiều vụ giảm 0% nên trùng hạng; xếp hạng kiểu RANK.EQ cho 0,63 / 0,56. Kết luận không đổi: tương quan dương, vừa phải.
+LỆCH Tiền chi vụ 2005 theo mốc trạm (mục 5): tài liệu 59,9 triệu, code 59,76 tr
+     S = 16,09 g/L chưa tới B = 16,1, tỷ lệ (1609 − 1360) / 250 = 99,6%. Tài liệu nên sửa thành 59,8 triệu.
+
+TỔNG: A 51 PASS, 0 FAIL, 0 SKIP; B 12 PASS, 2 LỆCH nhỏ, 0 FAIL
+Đã ghi kiem_thu/ket_qua_kiem_thu.md và kiem_thu/backtest_son_doc.csv
