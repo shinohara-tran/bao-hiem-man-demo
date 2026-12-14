@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T00:00:00Z",
+  "title": "Design System: MẶN",
+  "extensions": {
+    "colorMeta": {
+      "river-teal": { "role": "primary", "displayName": "River Teal", "canonical": "#0e3836", "tonalRamp": ["#010e0d", "#012d2c", "#254d4b", "#466f6c", "#69928f", "#8db8b4", "#b0dbd8", "#e8f0f0"] },
+      "river-teal-raised": { "role": "primary", "displayName": "River Teal Raised", "canonical": "#154643" },
+      "brackish-olive": { "role": "primary", "displayName": "Brackish Olive", "canonical": "#3b3a1c", "tonalRamp": ["#0c0c02", "#292809", "#484729", "#696849", "#8c8b6b", "#b1b08e", "#d4d4b1", "#efefe8"] },
+      "brackish-olive-raised": { "role": "primary", "displayName": "Brackish Olive Raised", "canonical": "#4a4826" },
+      "rust-earth": { "role": "primary", "displayName": "Rust Earth", "canonical": "#46201a", "tonalRamp": ["#160605", "#3f1a14", "#613831", "#855951", "#aa7c74", "#d1a098", "#f6c3ba", "#f6ecea"] },
+      "rust-earth-raised": { "role": "primary", "displayName": "Rust Earth Raised", "canonical": "#572b23" },
+      "mist-ink": { "role": "neutral", "displayName": "Mist Ink", "canonical": "#f3f5ef", "tonalRamp": ["#0b0b0a", "#262723", "#444641", "#656762", "#888a85", "#adafa9", "#d0d2cc", "#eeefed"] },
+      "mist-ink-soft": { "role": "neutral", "displayName": "Mist Ink Soft", "canonical": "rgba(243, 245, 239, .84)" },
+      "mist-ink-quiet": { "role": "neutral", "displayName": "Mist Ink Quiet", "canonical": "rgba(243, 245, 239, .72)" },
+      "panel-tint": { "role": "neutral", "displayName": "Panel Tint", "canonical": "rgba(255, 255, 255, .075)" },
+      "panel-tint-raised": { "role": "neutral", "displayName": "Panel Tint Raised", "canonical": "rgba(255, 255, 255, .12)" },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "rgba(255, 255, 255, .14)" },
+      "paddy-green": { "role": "secondary", "displayName": "Paddy Green", "canonical": "#8fd694", "tonalRamp": ["#001100", "#003300", "#045418", "#32773b", "#579c5d", "#7cc281", "#9ee6a3", "#e5f3e5"] },
+      "dry-amber": { "role": "secondary", "displayName": "Dry Amber", "canonical": "#f2c15d", "tonalRamp": ["#180600", "#431900", "#663a00", "#895d00", "#af8000", "#d6a63f", "#fac965", "#f7eddb"] },
+      "salt-coral": { "role": "secondary", "displayName": "Salt Coral", "canonical": "#ff8a6b", "tonalRamp": ["#220000", "#5b0000", "#821300", "#aa3d20", "#d36345", "#fd8869", "#ffac8b", "#ffe8e1"] },
+      "deep-channel": { "role": "neutral", "displayName": "Deep Channel", "canonical": "#0a2524", "tonalRamp": ["#040d0d", "#112c2a", "#304b49", "#516c6b", "#73908e", "#97b5b3", "#bad8d6", "#eaf0ef"] },
+      "river-water": { "role": "neutral", "displayName": "River Water", "canonical": "#2b6f68", "tonalRamp": ["#00100d", "#00312b", "#00514a", "#2f736c", "#55978f", "#7abdb4", "#9de0d8", "#e5f2f0"] },
+      "receipt-teal": { "role": "neutral", "displayName": "Receipt Teal", "canonical": "#152826", "tonalRamp": ["#060d0c", "#172b28", "#364a47", "#566b68", "#798e8c", "#9db3b1", "#bfd7d4", "#ebf0ef"] }
+    },
+    "typographyMeta": {
+      "numeral-hero": { "displayName": "Numeral Hero", "purpose": "The station's S index in the hero; 112px under 640px." },
+      "numeral": { "displayName": "Numeral", "purpose": "Try-a-value reading (64px) and oracle readings (34px)." },
+      "amount": { "displayName": "Amount", "purpose": "Money paid; bold because it is a consequence, not a reading." },
+      "headline": { "displayName": "Headline", "purpose": "Basis-risk band heading only." },
+      "station": { "displayName": "Station", "purpose": "Station name in the hero." },
+      "title": { "displayName": "Title", "purpose": "Panel h2." },
+      "body": { "displayName": "Body", "purpose": "Base text." },
+      "body-small": { "displayName": "Body Small", "purpose": "Hints, captions, table body, controls." },
+      "label": { "displayName": "Label", "purpose": "Asides, axis ticks, quiet captions. No uppercase or tracking." },
+      "wordmark": { "displayName": "Wordmark", "purpose": "MẶN in the bar (26px) and footer (40px)." },
+      "mono": { "displayName": "Mono", "purpose": "Hashes and identifiers only." }
+    },
+    "shadows": [
+      { "name": "modal", "value": "0 30px 80px rgba(0,0,0,.45)", "purpose": "Receipt modal over a rgba(4,12,12,.66) scrim." },
+      { "name": "slider-thumb", "value": "0 2px 8px rgba(0,0,0,.3)", "purpose": "Range slider thumb (WebKit)." }
+    ],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(.16, 1, .3, 1)", "purpose": "The single easing for every transition and entrance." },
+      { "name": "ground", "value": "1.2s var(--ease)", "purpose": "Ground, bar, panel and sky overlay recolour on level change." },
+      { "name": "sky-photo", "value": "opacity 1.4s var(--ease), transform 8s linear", "purpose": "Hero photo crossfade and slow settle from scale(1.06)." },
+      { "name": "data", "value": ".6s to .9s var(--ease)", "purpose": "Bars, range dots, salt front, payout bar." },
+      { "name": "control", "value": ".15s to .25s", "purpose": "Button press scale(.97), hover backgrounds." },
+      { "name": "rise", "value": ".8s var(--ease), translateY(20px), stagger via --d", "purpose": "Page entrance." },
+      { "name": "reduced", "value": "animation: none; transition: none", "purpose": "prefers-reduced-motion collapses all motion." }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "980px" },
+      { "name": "phone", "value": "640px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Inverse ink pill for the one main action in an area (Play).",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Phát lại mùa khô</button>",
+      "css": ".ds-btn { font: 700 16px/1.2 'Be Vietnam Pro', system-ui, sans-serif; cursor: pointer; border-radius: 999px; padding: 12px 22px; border: 0; min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform .15s cubic-bezier(.16,1,.3,1), background-color .2s, opacity .2s; } .ds-btn:active { transform: scale(.97); } .ds-btn:disabled { opacity: .4; cursor: not-allowed; transform: none; } .ds-btn:focus-visible { outline: 3px solid #f3f5ef; outline-offset: 3px; } .ds-btn-primary { background: #f3f5ef; color: #0e3836; } .ds-btn-primary:hover { background: #fff; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Raised-tint pill for supporting actions (reset, send to contract).",
+      "html": "<div style=\"background:#0e3836;padding:16px\"><button class=\"ds-btn ds-btn-secondary\">Bắt đầu vụ mới</button></div>",
+      "css": ".ds-btn { font: 700 16px/1.2 'Be Vietnam Pro', system-ui, sans-serif; cursor: pointer; border-radius: 999px; padding: 12px 22px; border: 0; min-height: 46px; transition: transform .15s cubic-bezier(.16,1,.3,1), background-color .2s; } .ds-btn:active { transform: scale(.97); } .ds-btn:focus-visible { outline: 3px solid #f3f5ef; outline-offset: 3px; } .ds-btn-secondary { background: rgba(255,255,255,.12); color: #f3f5ef; } .ds-btn-secondary:hover { background: rgba(255,255,255,.2); }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Selectable pill; pressed state inverts to ink.",
+      "html": "<div style=\"background:#0e3836;padding:16px;display:flex;gap:8px\"><button class=\"ds-chip\" aria-pressed=\"true\">Bình thường</button><button class=\"ds-chip\" aria-pressed=\"false\">Mất kết nối 2 nguồn</button></div>",
+      "css": ".ds-chip { font: 600 15px 'Be Vietnam Pro', system-ui, sans-serif; padding: 9px 16px; border-radius: 999px; border: 0; background: rgba(255,255,255,.12); color: #f3f5ef; cursor: pointer; transition: background-color .2s; } .ds-chip:hover { background: rgba(255,255,255,.2); } .ds-chip:focus-visible { outline: 3px solid #f3f5ef; outline-offset: 3px; } .ds-chip:active { background: rgba(255,255,255,.24); } .ds-chip[aria-pressed=\"true\"] { background: #f3f5ef; color: #0e3836; }"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Flat tint block on the state ground: no blur, no shadow.",
+      "html": "<div style=\"background:#3b3a1c;padding:24px\"><section class=\"ds-panel\"><div class=\"ds-p-head\"><h2><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"2\" y=\"5\" width=\"16\" height=\"11\" rx=\"2\"/><circle cx=\"10\" cy=\"10.5\" r=\"2.5\"/></svg>Đã chi</h2><span>mô phỏng</span></div><p class=\"ds-amount\">48.000.000 ₫</p></section></div>",
+      "css": ".ds-panel { background: rgba(255,255,255,.075); color: #f3f5ef; border-radius: 18px; padding: 22px 24px; font: 400 17px/1.55 'Be Vietnam Pro', system-ui, sans-serif; } .ds-p-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; } .ds-p-head h2 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -.01em; display: flex; align-items: center; gap: 10px; } .ds-p-head svg { width: 20px; height: 20px; opacity: .8; } .ds-p-head span { color: rgba(243,245,239,.68); font-size: 15px; } .ds-amount { margin: 0; font-size: 44px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Hero Reading",
+      "kind": "custom",
+      "description": "Signature: station, Light numeral and level line, weather-app style.",
+      "html": "<div class=\"ds-hero\"><p class=\"ds-who\">HTX Sơn Đốc</p><p class=\"ds-where\">Trạm 42 km từ cửa sông</p><p class=\"ds-big\">4,6<span>g/L</span></p><p class=\"ds-level\"><i></i>Giữa ngưỡng A và B</p></div>",
+      "css": ".ds-hero { background: #3b3a1c; color: #f3f5ef; text-align: center; padding: 24px; font-family: 'Be Vietnam Pro', system-ui, sans-serif; } .ds-hero p { margin: 0; } .ds-who { font-size: 36px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; } .ds-where { color: rgba(243,245,239,.76); font-size: 16px; margin-top: 4px; } .ds-big { font-weight: 300; font-size: 140px; line-height: .95; letter-spacing: -.04em; margin: 6px 0 4px; font-variant-numeric: tabular-nums; } .ds-big span { font-size: .32em; letter-spacing: 0; margin-left: .06em; vertical-align: .9em; color: rgba(243,245,239,.76); } .ds-level { font-size: 21px; font-weight: 600; display: inline-flex; align-items: center; gap: 10px; color: #f2c15d; } .ds-level i { width: 12px; height: 12px; border-radius: 50%; background: currentColor; }"
+    },
+    {
+      "name": "Round Strip",
+      "kind": "custom",
+      "refersTo": "round-cell-current",
+      "description": "Signature: season by round, like an hourly forecast strip.",
+      "html": "<div class=\"ds-rounds\"><button class=\"ds-rd\"><span class=\"ds-d\">Đợt 1</span><span class=\"ds-col\"><i style=\"height:30%;background:#8fd694\"></i></span><span class=\"ds-v\">2,1</span></button><button class=\"ds-rd\" aria-current=\"true\"><span class=\"ds-d\">Đợt 2</span><span class=\"ds-col\"><i style=\"height:62%;background:#f2c15d\"></i></span><span class=\"ds-v\">4,6</span></button><button class=\"ds-rd\"><span class=\"ds-d\">Đợt 3</span><span class=\"ds-col\"><i style=\"height:90%;background:#ff8a6b\"></i></span><span class=\"ds-v\">6,2</span></button></div>",
+      "css": ".ds-rounds { background: #0e3836; padding: 16px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(84px, 1fr); gap: 6px; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #f3f5ef; } .ds-rd { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; border-radius: 14px; padding: 10px 4px 12px; display: grid; justify-items: center; gap: 8px; transition: background-color .25s cubic-bezier(.16,1,.3,1); } .ds-rd:hover { background: rgba(255,255,255,.075); } .ds-rd:focus-visible { outline: 3px solid #f3f5ef; outline-offset: 3px; } .ds-rd:active { background: rgba(255,255,255,.12); } .ds-rd[aria-current=\"true\"] { background: rgba(255,255,255,.12); } .ds-d { font-size: 15px; color: rgba(243,245,239,.76); } .ds-rd[aria-current=\"true\"] .ds-d { color: #f3f5ef; font-weight: 700; } .ds-col { width: 10px; height: 64px; border-radius: 5px; background: rgba(255,255,255,.1); display: flex; align-items: flex-end; overflow: hidden; } .ds-col i { display: block; width: 100%; border-radius: 5px; } .ds-v { font-size: 18px; font-weight: 600; }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Contract threshold input on raised tint.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-a\">Ngưỡng A (g/L)</label><input id=\"ds-a\" value=\"4\"></div>",
+      "css": ".ds-field { background: #0e3836; padding: 16px; font-family: 'Be Vietnam Pro', system-ui, sans-serif; } .ds-field label { display: block; font-size: 15px; color: rgba(243,245,239,.76); margin-bottom: 6px; } .ds-field input { width: 100%; box-sizing: border-box; font: 600 19px 'Be Vietnam Pro', system-ui, sans-serif; padding: 12px 14px; border: 2px solid transparent; border-radius: 12px; background: rgba(255,255,255,.12); color: #f3f5ef; } .ds-field input:hover { background: rgba(255,255,255,.16); } .ds-field input:focus-visible, .ds-field input:focus { border-color: #f3f5ef; outline: 0; }"
+    },
+    {
+      "name": "Status Tags",
+      "kind": "chip",
+      "refersTo": "tag-loss",
+      "description": "Oracle consensus status; hue appears only when it carries state.",
+      "html": "<div style=\"background:#0e3836;padding:16px;display:flex;gap:8px\"><span class=\"ds-tag ds-ok\">Đồng thuận</span><span class=\"ds-tag ds-warn\">Gắn cờ</span><span class=\"ds-tag ds-bad\">Loại</span></div>",
+      "css": ".ds-tag { display: inline-block; font: 700 13px 'Be Vietnam Pro', system-ui, sans-serif; padding: 4px 10px; border-radius: 999px; } .ds-ok { background: rgba(255,255,255,.12); color: #f3f5ef; } .ds-warn { background: rgba(242,193,93,.16); color: #f2c15d; } .ds-bad { background: rgba(255,138,107,.18); color: #ff8a6b; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Salinity Sky",
+    "overview": "The page is a dark environmental dashboard built to the craft of Apple Weather. Its ground is not a fixed colour: the whole page takes the tint of the selected cooperative's salinity level, the way a weather app's sky follows the conditions. Below threshold A the ground is river teal over a rice-field photo; between A and B it turns brackish olive over the river; from B it becomes rust earth over cracked, salted soil. A viewer reads the state before reading a single number.\n\nEverything above the ground is flat and quiet so the ground can speak. Panels are lighter tints of whatever ground is showing, with an 18px radius, no blur and no shadow. Huge numerals are set in Be Vietnam Pro Light so the index S reads like a temperature; titles carry SemiBold, body text stays Regular at 16 to 17px so it reads from the back of a classroom. Colour that means something (green, amber, coral) appears only where it carries a salinity level or a payout state.\n\nThe system rejects the template look it replaced: floating glass cards with blur, 11px tracked uppercase labels, eyebrows above headings, and 01/02 section numbering.",
+    "keyCharacteristics": [
+      "Three state grounds swap on `body[data-muc]` with a 1.2s eased crossfade, photo included.",
+      "Flat translucent-white panels on the ground; depth comes from tint, not shadow.",
+      "Light 300 numerals at weather-app scale; tabular figures for every number.",
+      "Level colours reserved for level; mist ink carries everything else.",
+      "Pill buttons and chips; the inverse (ink-filled) pill marks the primary or selected action."
+    ],
+    "rules": [
+      { "name": "The Ground Is the Weather Rule", "body": "The page background is always `var(--g)` for the current level; any new surface tints from `--g` or white alpha over it, never from a fixed dark hex.", "section": "colors" },
+      { "name": "The Colour Means Level Rule", "body": "Green, amber and coral appear only where they encode a salinity level, a payout band or a data state. Decorative accents use mist ink.", "section": "colors" },
+      { "name": "The Light Reading Rule", "body": "Measured values (S, oracle readings, the try slider) are Light 300; payout money is Bold 700. The weight tells the viewer which numbers are observations and which are consequences.", "section": "typography" },
+      { "name": "The Tint Not Shadow Rule", "body": "A surface rises by getting lighter, never by casting a shadow; shadows are reserved for things that genuinely sit above the page.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** set the page ground from `body[data-muc]` (#0e3836, #3b3a1c, #46201a) and let panels, bar and scrims tint from `--g` / `--g-rgb`.",
+      "**Do** keep panels flat: white 7.5% on the ground, 18px radius, no blur, no shadow.",
+      "**Do** set measured values in Be Vietnam Pro Light 300 with tabular figures, and payout money in Bold 700.",
+      "**Do** use #8fd694, #f2c15d and #ff8a6b only to encode level, payout band or data state.",
+      "**Do** animate state changes with `var(--ease)` (cubic-bezier(.16, 1, .3, 1)): 1.2s for ground and photo, .6 to .9s for bars and the salt front, .15 to .25s for controls; collapse all motion under `prefers-reduced-motion`.",
+      "**Do** make primary and selected actions the inverse pill: mist ink fill, ground-coloured text."
+    ],
+    "donts": [
+      "**Don't** use floating glass cards, `backdrop-filter` blur, or drop shadows on panels.",
+      "**Don't** use 11px tracked uppercase labels, eyebrows above headings, or 01/02 section numbering.",
+      "**Don't** use green, amber or coral as decoration, brand accent or hover colour.",
+      "**Don't** introduce a fixed dark surface hex that ignores the current level ground.",
+      "**Don't** set anything a projector audience must read below 14px; 13px is for hashes, keycaps and fine print only."
+    ]
+  }
+}
