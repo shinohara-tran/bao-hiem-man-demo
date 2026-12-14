@@ -22,12 +22,17 @@ colors:
   receipt-teal: "#152826"
 typography:
   numeral-hero:
-    fontFamily: "Be Vietnam Pro, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "clamp(110px, 12vw, 168px)"
+    fontFamily: "Fraunces, Georgia, Times New Roman, serif"
+    fontSize: "clamp(120px, 13vw, 190px)"
     fontWeight: 300
     lineHeight: 0.95
-    letterSpacing: "-0.04em"
-    fontFeature: "tnum"
+    letterSpacing: "-0.02em"
+  display-heading:
+    fontFamily: "Fraunces, Georgia, Times New Roman, serif"
+    fontSize: "clamp(40px, 5vw, 72px)"
+    fontWeight: 500
+    lineHeight: 1.02
+    letterSpacing: "-0.02em"
   numeral:
     fontFamily: "Be Vietnam Pro, system-ui, sans-serif"
     fontSize: "64px"
@@ -277,3 +282,11 @@ Receipt Teal box, 22px radius, 28px padding, with a 40px round close button and 
 - **The bright tile** (`.tile-hi`, "Đã chi"): the only light surface, #eef1ea with #10201f ink. Money arriving is the payoff of the demo, so it gets the single tone inversion. Do not add a second bright tile.
 - **Level pill** (`.level`): the hero level is a filled pill in the level colour with dark ink. It is the one place the level colour is used as a fill on text.
 - **One lead number per module**: hero reading, "Đã chi" amount, the try-a-reading numeral, the ledger total (`.lead-num`) and the Oracle's settled S (`.or-big`). Everything else in a module is body size.
+
+## Display face: Fraunces
+
+Chosen by the user after a side-by-side of four Vietnamese-complete display faces. Self-hosted as `font/Fraunces-var.ttf` (variable opsz 9–144, wght 100–900, SOFT, WONK), subset to Latin plus Vietnamese. Settings: `font-optical-sizing: auto; font-variation-settings: 'SOFT' 50, 'WONK' 0`, tracking -.01 to -.02em (never the tighter sans values).
+
+- Fraunces: station name (600, 46px), hero reading (300, up to 190px), hero stats (500, 32px), panel titles (600, 25px), chapter heads and band headline (500, up to 72px), money and lead numbers (400–500), try-a-reading and Oracle numerals (300).
+- Be Vietnam Pro: body, labels, buttons, tables, chart labels, the round strip and the MẶN wordmark.
+- Fraunces has no tabular figures; keep tables and aligned columns in Be Vietnam Pro.
