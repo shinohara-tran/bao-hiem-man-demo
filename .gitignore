@@ -1,0 +1,7 @@
+
+# Ảnh chụp và bộ nhớ tạm sinh ra khi kiểm thử giao diện
+kiem_thu/anh_giao_dien/
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/hook.cache.json
