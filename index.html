@@ -12,6 +12,8 @@
   @font-face { font-family: 'Be Vietnam Pro'; font-weight: 400; font-display: swap; src: url(font/BeVietnamPro-Regular.ttf); }
   @font-face { font-family: 'Be Vietnam Pro'; font-weight: 500 600; font-display: swap; src: url(font/BeVietnamPro-SemiBold.ttf); }
   @font-face { font-family: 'Be Vietnam Pro'; font-weight: 700; font-display: swap; src: url(font/BeVietnamPro-Bold.ttf); }
+  /* Fraunces: chữ tiêu đề và số lớn; đã cắt còn Latin + tiếng Việt */
+  @font-face { font-family: 'Fraunces'; font-weight: 100 900; font-display: swap; src: url(font/Fraunces-var.ttf) format('truetype'); }
   @font-face { font-family: 'Be Vietnam Pro'; font-weight: 800 900; font-display: swap; src: url(font/BeVietnamPro-ExtraBold.ttf); }
 
   /* Nền trang đổi theo mức mặn của trạm đang xem, như bầu trời trong ứng dụng thời tiết */
@@ -76,9 +78,12 @@
 
   /* ---------- Chỉ số chính ---------- */
   .hero { text-align: center; padding: 18px 0 30px; text-shadow: 0 1px 14px rgba(0, 0, 0, .4); }
-  .who { font-size: 36px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
+  /* Vai trò hiển thị: tên trạm, số lớn, tiêu đề. Thân bài và nhãn giữ Be Vietnam Pro */
+  .who, .big, .peak b, .panel h2, .lead-num b, .chap h2, .paid, .try-val, .oracle-value, .or-big b, .band h2, .m-title-f {
+    font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-optical-sizing: auto; font-variation-settings: 'SOFT' 50, 'WONK' 0; }
+  .who { font-size: 46px; font-weight: 600; letter-spacing: -.01em; line-height: 1.1; }
   .where { color: var(--ink-2); font-size: 16px; margin-top: 4px; }
-  .big { font-weight: 300; font-size: clamp(110px, 12vw, 168px); line-height: .95; letter-spacing: -.04em; margin: 6px 0 4px; }
+  .big { font-weight: 300; font-size: clamp(120px, 13vw, 190px); line-height: .95; letter-spacing: -.02em; margin: 6px 0 4px; }
   .big .u { font-size: .32em; letter-spacing: 0; margin-left: .06em; vertical-align: .9em; color: var(--ink-2); }
   .level { font-size: 19px; font-weight: 700; display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px 8px 14px; border-radius: 999px;
            color: #10201f; background: var(--lv, var(--safe-d)); text-shadow: none; transition: background-color .6s var(--ease); }
@@ -88,7 +93,7 @@
   .peak { display: flex; justify-content: center; gap: 12px 56px; flex-wrap: wrap; margin-top: 22px; }
   .peak .st { display: grid; gap: 2px; }
   .peak small { font-size: 15px; color: var(--ink-2); }
-  .peak b { font-size: 30px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; white-space: nowrap; }
+  .peak b { font-size: 32px; font-weight: 500; letter-spacing: -.01em; line-height: 1.1; white-space: nowrap; }
   .lede { color: var(--ink); max-width: 46ch; margin: 22px auto 0; font-size: 19px; line-height: 1.5; font-weight: 500; }
   .note { display: inline-block; margin-top: 6px; font-size: 14px; color: var(--ink-3); }
 
@@ -96,17 +101,17 @@
   .panel { background: var(--panel); border-radius: var(--r); padding: 22px 24px; }
   .p-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
   h1, h2 { text-wrap: balance; }
-  .panel h2 { font-size: 22px; font-weight: 600; letter-spacing: -.01em; display: flex; align-items: center; gap: 10px; }
+  .panel h2 { font-size: 25px; font-weight: 600; letter-spacing: -.005em; display: flex; align-items: center; gap: 10px; }
   .panel h2 svg { width: 20px; height: 20px; flex: none; opacity: .8; }
   .p-aside { color: var(--ink-3); font-size: 15px; }
   .hint { color: var(--ink); opacity: .9; font-size: 16px; margin: 0 0 18px; max-width: 62ch; }
   .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding-bottom: 16px; }
   .ledger-head { align-items: flex-end; margin-bottom: 0; }
   .lead-num { margin: 0; text-align: right; display: grid; }
-  .lead-num b { font-size: clamp(34px, 3.6vw, 48px); font-weight: 600; letter-spacing: -.03em; line-height: 1.05; }
+  .lead-num b { font-size: clamp(36px, 3.8vw, 52px); font-weight: 400; letter-spacing: -.015em; line-height: 1.05; }
   .lead-num small { font-size: 15px; color: var(--ink-2); }
   .chap { margin: 88px 0 12px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px 48px; align-items: end; }
-  .chap h2 { font-size: clamp(36px, 4.4vw, 60px); font-weight: 600; letter-spacing: -.035em; line-height: 1.04; }
+  .chap h2 { font-size: clamp(40px, 5vw, 72px); font-weight: 500; letter-spacing: -.02em; line-height: 1.02; }
   .chap p { font-size: 19px; line-height: 1.5; color: var(--ink-2); max-width: 40ch; }
   .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
   .duo.w { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
@@ -188,7 +193,7 @@
 
   /* Đã chi */
   .paid-label { color: var(--ink-2); font-size: 16px; }
-  .paid { font-size: clamp(36px, 4vw, 50px); font-weight: 700; letter-spacing: -.03em; line-height: 1.1; margin: 4px 0 14px; white-space: nowrap; }
+  .paid { font-size: clamp(40px, 4.4vw, 58px); font-weight: 500; letter-spacing: -.015em; line-height: 1.1; margin: 4px 0 14px; white-space: nowrap; }
   .bar-p { height: 10px; border-radius: 5px; background: rgba(255,255,255,.14); overflow: hidden; }
   .bar-p b { display: block; height: 100%; background: var(--ink); border-radius: 5px; transform-origin: left; transform: scaleX(0); transition: transform .9s var(--ease); }
   .paid-sub { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 10px; font-size: 15px; color: var(--ink-2); }
@@ -234,7 +239,7 @@
 
   /* Thử một chỉ số */
   .try-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  .try-val { font-size: clamp(72px, 8vw, 112px); font-weight: 300; letter-spacing: -.04em; line-height: 1; cursor: pointer; }
+  .try-val { font-size: clamp(72px, 8vw, 112px); font-weight: 300; letter-spacing: -.02em; line-height: 1; cursor: pointer; }
   .try-out { font-weight: 700; font-size: 17px; }
   /* Vùng bấm cao 44px, rãnh màu vẫn 10px */
   input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 5px 0; background: none; cursor: pointer; }
@@ -293,7 +298,7 @@
   .oracle-source { display: flex; gap: 10px; align-items: center; min-width: 0; }
   .oracle-source b { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; }
   .oracle-source small { display: block; font-size: 13px; color: var(--ink-3); margin-top: 2px; }
-  .oracle-value { font-size: 34px; font-weight: 300; letter-spacing: -.03em; white-space: nowrap; }
+  .oracle-value { font-size: 36px; font-weight: 300; letter-spacing: -.01em; white-space: nowrap; }
   .oracle-value small { font-size: 15px; color: var(--ink-2); margin-left: 2px; }
   .oracle-meta { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-top: 10px; border-top: 1px solid var(--line); }
   .signature { font-size: 13px; color: var(--ink-3); }
@@ -306,7 +311,7 @@
   .or-res p { margin: 0; } .or-res p + p { margin-top: 6px; }
   .or-big { display: grid; }
   .or-big small { font-size: 15px; color: var(--ink-2); }
-  .or-big b { font-size: clamp(48px, 5vw, 64px); font-weight: 300; letter-spacing: -.035em; line-height: 1.05; }
+  .or-big b { font-size: clamp(52px, 5.4vw, 72px); font-weight: 300; letter-spacing: -.02em; line-height: 1.05; }
   .or-res.cho .or-big b { font-size: 34px; font-weight: 600; letter-spacing: -.02em; color: var(--warn-d); }
   .oracle-action { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-top: 14px; }
   .oracle-action p { color: var(--ink-2); font-size: 15px; max-width: 62ch; }
@@ -316,7 +321,7 @@
   .band { position: relative; isolation: isolate; border-radius: var(--r); overflow: hidden; padding: 72px 48px; min-height: 460px; margin-top: 72px; display: flex; flex-direction: column; justify-content: flex-end; }
   .band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
   .band::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(var(--g-rgb), .94) 0%, rgba(var(--g-rgb), .7) 55%, rgba(var(--g-rgb), .35) 100%); }
-  .band h2 { font-size: clamp(36px, 4.6vw, 64px); font-weight: 600; line-height: 1.04; letter-spacing: -.035em; max-width: 16ch; }
+  .band h2 { font-size: clamp(40px, 5vw, 72px); font-weight: 500; line-height: 1.02; letter-spacing: -.02em; max-width: 16ch; }
   .band p { color: var(--ink); max-width: 44ch; margin-top: 18px; font-size: 19px; line-height: 1.5; }
   table.cmp { min-width: 760px; }
   .cmp .up, .cmp .down { font-weight: 700; }
@@ -391,7 +396,7 @@
     .bar .btn { order: 2; }
     .bar-tot { order: 3; margin-left: auto; }
     .hero { padding: 24px 0 30px; }
-    .who { font-size: 30px; }
+    .who { font-size: 36px; }
     .big { font-size: 112px; }
     .panel { padding: 18px 16px; }
     .fields { grid-template-columns: 1fr; }
